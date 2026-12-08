@@ -2,7 +2,9 @@ package com.chat.client.network;
 
 import java.io.*;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 public class HttpUploadClient {
@@ -24,17 +26,19 @@ public class HttpUploadClient {
         HttpURLConnection conn = null;
         try {
             // 2. Thiết lập kết nối
-            URL url = new URL(serverUrl);
+            URL url = URI.create(serverUrl).toURL();
             conn = (HttpURLConnection) url.openConnection();
+            conn.setConnectTimeout(5000);
+            conn.setReadTimeout(30000);
 
             conn.setDoOutput(true); // Cho phép gửi dữ liệu (Body)
             conn.setRequestMethod("POST");
-            
+
             // Header quan trọng:
             // - Content-Type: application/octet-stream (Gửi dạng binary thô, dễ xử lý nhất ở server đơn giản)
-            // - X-File-Name: Gửi tên file gốc để Server biết giữ lại đuôi file (.jpg, .png...)
+            // - X-File-Name: Gửi tên file gốc đã URL-encode UTF-8 để giữ tên tiếng Việt/khoảng trắng
             conn.setRequestProperty("Content-Type", "application/octet-stream");
-            conn.setRequestProperty("X-File-Name", file.getName());
+            conn.setRequestProperty("X-File-Name", URLEncoder.encode(file.getName(), StandardCharsets.UTF_8));
 
             // 3. Gửi dữ liệu file (Streaming)
             try (OutputStream os = conn.getOutputStream();

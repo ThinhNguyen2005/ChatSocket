@@ -12,6 +12,7 @@ import com.chat.common.crypto.SSLUtil;
 import com.chat.common.model.ChatMessage;
 import com.chat.common.protocol.NetworkConstants;
 import com.chat.common.protocol.OpCode;
+import com.chat.common.util.ConsoleEncoding;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -717,7 +718,8 @@ public class ClientMain extends Application {
                     Platform.runLater(() -> showNotification("Lỗi gửi liên kết tệp: " + e.getMessage()));
                 }
             } else {
-                Platform.runLater(() -> showNotification("Tải tệp lên thất bại. Kiểm tra dịch vụ HTTP File Server."));
+                Platform.runLater(() -> showNotification("Tải tệp lên thất bại (" + targetUploadUrl
+                        + "). Hãy bật HTTP File Server (--enable-http-file, cổng 8080) trên Server và mở Firewall."));
             }
         });
     }
@@ -879,6 +881,7 @@ public class ClientMain extends Application {
     }
 
     public static void main(String[] args) {
+        ConsoleEncoding.enableUtf8();
         launch(args);
     }
 
