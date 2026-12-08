@@ -4,6 +4,7 @@ import com.chat.bot.CensorBotServer;
 import com.chat.common.crypto.AdminSigningKeys;
 import com.chat.common.crypto.SSLUtil;
 import com.chat.common.protocol.LanMulticast;
+import com.chat.common.util.ConsoleEncoding;
 import com.chat.common.protocol.NetworkWorker;
 import com.chat.server.config.ServerConfig;
 import com.chat.server.core.ServerHandler;
@@ -48,6 +49,7 @@ public class ServerMain {
     }
 
     public static void main(String[] args) {
+        ConsoleEncoding.enableUtf8();
         ServerConfig config = ServerConfig.fromArgs(args);
         try (RunningServer server = startServer(config)) {
             Runtime.getRuntime().addShutdownHook(new Thread(server::close, "server-shutdown-hook"));
