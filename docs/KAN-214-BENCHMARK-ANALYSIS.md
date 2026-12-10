@@ -36,3 +36,6 @@ Fixed hoàn tất đúng 100 phiên ở mọi mức. Các lỗi trong JSON đề
 
 ## Nhật ký và nghiệm thu
 Xem AI_LOG.md. Bản PL.2 gốc, bình luận Jira và xác nhận của từng thành viên còn thiếu. Phần phân tích số liệu đã kiểm chứng; phần xác nhận toàn nhóm đang chờ.
+
+## Đối chiếu độc lập trước bàn giao
+Đối chiếu ngày 10/12: tất cả ô số của hai bảng (8 dòng kết nối và 8 dòng tài nguyên/độ trễ) khớp trực tiếp benchmark-summary.json. Tỷ lệ 18,17 được tính lại từ 9354,50 / 514,74. Đây là kiểm tra tự động của phiên Codex; phần xác nhận kiểm tra thủ công của Anh Phú vẫn chờ chính thành viên cung cấp.
