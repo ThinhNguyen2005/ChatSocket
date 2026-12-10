@@ -11,3 +11,12 @@ Wireshark/TShark 4.6.10, capture trên Wi-Fi vật lý tại máy phát. Một c
 | 9 | Admin CSA2, UDP 9997, IPv4 TTL = 4 | 09-multicast-ttl-4.pcapng | 5adce2be02f5c0f32744aba0bdf615e1eb43e40e029f7c6881645867fa2f1266 |
 
 Trạng thái theo chín nhóm minh chứng: 02–09 PASS. Nhóm 01 BLOCKED: có ba client JavaFX trên một máy, chưa có máy vật lý thứ hai. Các ảnh, PCAPNG và log chi tiết lưu tại bộ bàn giao QA cục bộ. Mốc Maven trên nhánh: 46/46 PASS trong clean verify.
+
+## Đối chiếu ảnh với packet details
+Đọc từng PCAPNG với bộ lọc hiển thị `igmp || udp.port == 9997`. NetworkConstants.MULTICAST_PORT = 9997. Frame number thuộc từng PCAPNG đã lọc. ServerMain mặc định TTL 1 khi CHAT_ADMIN_MULTICAST_TTL trống. Đã kiểm tra biến không đặt ở scope Process, User và Machine sau phiên capture.
+
+- 07: Gói 1 • IGMPv3 Membership Report (0x22), TTL 1. Đích IPv4 224.0.0.22; Group Record 230.0.0.1, Change To Exclude Mode. Máy thử báo tham gia nhóm Admin trên Wi-Fi. PASS.
+- 08: Gói 1 • IPv4/UDP, đích 230.0.0.1:9997, TTL 1. Header của gói Admin tại máy phát khớp cấu hình TTL 1. PASS.
+- 09: Gói 1 • IPv4/UDP, đích 230.0.0.1:9997, TTL 4. Header tại máy phát phản ánh cấu hình TTL 4 sau khi khởi động lại server. PASS.
+
+Hai client thật trên cùng máy đã gửi và nhận hai chiều trong #general qua địa chỉ Wi-Fi của server. Thử nghiệm này bổ sung cho DEMO-02; DEMO-01 vẫn chờ máy vật lý thứ hai.
