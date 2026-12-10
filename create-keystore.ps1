@@ -1,4 +1,4 @@
-# create-keystore.ps1 - Auto-detect keytool and create SSL keystore
+﻿# create-keystore.ps1 - Auto-detect keytool and create SSL keystore
 Write-Host "Creating keystore for SSL/TLS..." -ForegroundColor Cyan
 Write-Host ""
 
