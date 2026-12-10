@@ -20,3 +20,14 @@ Trạng thái theo chín nhóm minh chứng: 02–09 PASS. Nhóm 01 BLOCKED: có
 - 09: Gói 1 • IPv4/UDP, đích 230.0.0.1:9997, TTL 4. Header tại máy phát phản ánh cấu hình TTL 4 sau khi khởi động lại server. PASS.
 
 Hai client thật trên cùng máy đã gửi và nhận hai chiều trong #general qua địa chỉ Wi-Fi của server. Thử nghiệm này bổ sung cho DEMO-02; DEMO-01 vẫn chờ máy vật lý thứ hai.
+
+## Đối chiếu trước nghiệm thu LAN
+
+Hai ảnh bổ sung của User627 và User809 ghi cùng một cuộc trao đổi trong #general qua địa chỉ Wi-Fi. Đối chiếu tệp gốc trong gói bàn giao KAN-213/logs/live-daa16cab/ bằng SHA-256.
+
+| Ảnh tại máy thử | SHA-256 |
+| --- | --- |
+| exchange-11224.png | a1121930be6243f491c6484d765f8b97121d76ee97affe1aaf910eaa8fdf2952 |
+| exchange-13296.png | 58dc3e58c5b87025b8069a076ccaddacb6ca79d8f573a6bdeea92b3609e7afdd |
+
+Ba PCAPNG đã được đọc lại bằng TShark với bộ lọc `igmp || udp.port == 9997`. Từng file cho đúng frame số 1 và các trường trong bảng trên.
