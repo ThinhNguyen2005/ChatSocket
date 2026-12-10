@@ -35,10 +35,10 @@ Fixed hoàn tất đúng 100 phiên ở mọi mức. Các lỗi trong JSON đề
 Ở 100 client, Fixed đạt 523,41 tin/s và Virtual đạt 511,70. Ở 2.000 client, Virtual có 30 platform thread so với 110, nhưng heap đỉnh cao hơn (184,95 so với 144,51 MB). Do đó dữ liệu bác bỏ cả hai nhận định “luôn nhanh hơn” và “luôn ít RAM hơn”. Mỗi cấu hình chỉ có một lượt trong bộ được cung cấp. Thiếu log đầy đủ, lượt lặp và khoảng tin cậy để khái quát sang máy khác.
 
 ## Nhật ký và nghiệm thu
-Xem AI_LOG.md. Review trên PR #9 xác nhận danh sách sáu người và sáu cột PL.2. Phần số liệu đã kiểm chứng; các phần cần thành viên xác nhận được ghi trong AI_LOG.md.
+Xem AI_LOG.md. Review trên PR #9 xác nhận danh sách sáu người và sáu cột PL.2. Leader đã công nhận phần benchmark trong [review PR #9](https://github.com/ThinhNguyen2005/ChatSocket/pull/9#pullrequestreview-6275009870). Bảng PL.2 ghi nguồn cho hai thành viên đã có thông tin; bốn nhật ký còn chờ Đức, Nghĩa, Thắng Nguyễn Minh và Văn Tạ Huy Thiên.
 
 ## Đối chiếu độc lập trước bàn giao
-Đối chiếu ngày 10/12: tất cả ô số của hai bảng (8 dòng kết nối và 8 dòng tài nguyên/độ trễ) khớp trực tiếp benchmark-summary.json. Tỷ lệ 18,17 được tính lại từ 9354,50 / 514,74. Đây là kiểm tra tự động của phiên Codex; phần xác nhận kiểm tra thủ công của Anh Phú vẫn chờ chính thành viên cung cấp.
+Đối chiếu ngày 10/12: tất cả ô số của hai bảng (8 dòng kết nối và 8 dòng tài nguyên/độ trễ) khớp trực tiếp benchmark-summary.json. Tỷ lệ 18,17 được tính lại từ 9354,50 / 514,74. Đây là phép đối chiếu tự động do Codex thực hiện. Xác nhận trực tiếp của Anh Phú trong PL.2 áp dụng cho hai client trên cùng một máy.
 
 ## Phạm vi theo email bàn giao ngày 07/12/2026
 Ba tệp được đối chiếu trên main d5ee34b và branch Leader 590f0aa (ba tệp cũng giữ nguyên ở main cc22e17 sau PR #8): docs/benchmarks/benchmark-summary.json, docs/benchmarks/sample-server-events-masked.jsonl và docs/LOAD_TEST_BENCHMARK_REPORT.md. Không tìm thấy logs/server-fixed-1000.jsonl hoặc logs/server-virtual-2000.jsonl trong hai cây Git hay bộ dự án/QA cục bộ. Không có số đếm độc lập từ hai log đầy đủ. Trong JSONL mẫu, cả 15 CLIENT_ERROR có detail “An established connection was aborted by the software in your host machine”. CONNECT_REFUSED khi thử ramp-up cũ thuộc nhật ký của Leader, không phải số lỗi trong tám dòng JSON cuối.
