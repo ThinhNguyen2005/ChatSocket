@@ -39,3 +39,16 @@ Xem AI_LOG.md. Bản PL.2 gốc, bình luận Jira và xác nhận của từng 
 
 ## Đối chiếu độc lập trước bàn giao
 Đối chiếu ngày 10/12: tất cả ô số của hai bảng (8 dòng kết nối và 8 dòng tài nguyên/độ trễ) khớp trực tiếp benchmark-summary.json. Tỷ lệ 18,17 được tính lại từ 9354,50 / 514,74. Đây là kiểm tra tự động của phiên Codex; phần xác nhận kiểm tra thủ công của Anh Phú vẫn chờ chính thành viên cung cấp.
+
+## Phạm vi theo email bàn giao ngày 07/12/2026
+Ba tệp được đối chiếu trên main d5ee34b và branch Leader 590f0aa: docs/benchmarks/benchmark-summary.json, docs/benchmarks/sample-server-events-masked.jsonl và docs/LOAD_TEST_BENCHMARK_REPORT.md. Không tìm thấy logs/server-fixed-1000.jsonl hoặc logs/server-virtual-2000.jsonl trong hai cây Git hay bộ dự án/QA cục bộ. Không có số đếm độc lập từ hai log đầy đủ. Trong JSONL mẫu, cả 15 CLIENT_ERROR có detail “An established connection was aborted by the software in your host machine”. CONNECT_REFUSED khi thử ramp-up cũ thuộc nhật ký của Leader, không phải số lỗi trong tám dòng JSON cuối.
+
+## Đối chiếu nhận định AI
+| Nhận định AI | Số liệu thực tế | Nguồn kiểm chứng | Đúng/Sai/Chưa đủ bằng chứng | Kết luận |
+| --- | --- | --- | --- | --- |
+| Fixed hoàn tất tối đa 100 client ở bốn tải đã đo. | Lỗi Fixed 0/80/90/95%; Virtual 0/0/0/0%. | JSON: completedClients, clientErrorRatePct | Đúng | Giới hạn quan sát trùng kích thước pool. |
+| Ở 2.000 client, Virtual có thông lượng gấp khoảng 18,17 lần Fixed. | 9.354,50 / 514,74 tin/s; ACK 20.000 / 1.000. | JSON: throughputMsgPerSec, totalMessagesAcked | Đúng | Chỉ so sánh lượt đo và cửa sổ ACK đã ghi. |
+| Virtual luôn có độ trễ thấp hơn. | Ở 2.000 client, p99 Virtual 6,749 ms; Fixed 1,740 ms. | JSON: p99Ms, completedClients | Sai | RTT chỉ gồm phiên có ACK; hai tập client hoàn thành khác nhau. |
+| Virtual luôn tiết kiệm heap hơn. | Heap đỉnh Virtual 184,95 MB; Fixed 144,51 MB ở 2.000 client. | JSON: serverHeapPeakMb | Sai | Virtual phục vụ nhiều phiên hơn và dùng nhiều heap hơn ở tải này. |
+| Virtual dùng ít platform thread hơn tại tải lớn nhất. | Đỉnh 30 (Virtual) và 110 (Fixed). | JSON: serverPlatformThreadsPeak | Đúng | Đây là platform threads, chưa đo tổng số virtual thread. |
+| Pinning, TLS hoặc CPU riêng lẻ giải thích mọi lỗi. | Ở 2.000 client: Fixed 1.900 HANDSHAKE_TIMEOUT, CPU TB 8,86%; mẫu có 15 CLIENT_ERROR Fixed báo kết nối bị hủy. | JSON: errorBreakdown, serverCpuAvgPct; JSONL: event/detail | Chưa đủ bằng chứng | Mã timeout và thông báo socket mô tả hai góc quan sát; thiếu trace, log đầy đủ và phép thử đối chứng nguyên nhân. |
