@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("benchmark", "single")]
+    [ValidateSet("benchmark", "single", "echo-benchmark")]
     [string]$Mode = "benchmark",
 
     [ValidateSet("virtual", "fixed")]
@@ -24,6 +24,12 @@ if ($LASTEXITCODE -ne 0) {
 if ($Mode -eq "benchmark") {
     Write-Host ">>> Running Full Before/After Benchmark (FixedThreadPool(100) vs VirtualThreads: 100/500/1000/2000)..." -ForegroundColor Green
     mvn exec:java "-Dexec.mainClass=com.chat.loadtest.BenchmarkComparisonRunner"
+    exit $LASTEXITCODE
+}
+
+if ($Mode -eq "echo-benchmark") {
+    Write-Host ">>> Running Lab 5.3 3-Version Echo Server Benchmark (Sequential vs Thread-per-Client vs VirtualThreads: 100/500/1000)..." -ForegroundColor Green
+    mvn exec:java "-Dexec.mainClass=com.chat.loadtest.EchoBenchmarkComparisonRunner"
     exit $LASTEXITCODE
 }
 
